@@ -18,6 +18,6 @@ We're collecting some useful infos here. It's anything definitive - we will give
 You can rebuild documentation, cleanup the code and generate fresh bundled versions of Bravey with the scripts you can find into the `utils/build` scripts.
 
   * `build.sh` will clean, tidy and bundle up Bravey
-  * `buildall.sh` will rebuild documentation too.
+  * `buildall.sh` will rebuild documentation too
 
 Just remember to give a `npm install` in the project root to install the tools you need.
