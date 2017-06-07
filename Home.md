@@ -21,3 +21,18 @@ You can rebuild documentation, cleanup the code and generate fresh bundled versi
   * `buildall.sh` will rebuild documentation too
 
 Just remember to give a `npm install` in the project root to install the tools you need.
+
+## Adding new languages
+
+Since all of the Bravey NLPs are based on bayesian filters, quite no language-specific work is needed for supporting new languages on intent recognizing. Anyway, a language-specific stemmer and entity recognizers can help Bravey NLPs on giving better and more complete results.
+
+Language-specific objects are into the `src/languages` directory, named after `<lowercase language id>.js`.
+
+Language files mostly contains:
+
+  * A language namespace, in which language-specific helpers are (i.e. `Bravey.Language.EN = {};`)
+  * A word stemmer, that can be used when creating NLP instances, helping on giving better results (i.e. `Bravey.Language.EN.Stemmer = function(word) { return stemmedWord; }`)
+  * A number of entity language-specific recognizers (i.e. `Bravey.Language.EN.MyEntityRecognizer = ...`)
+   * For now, there isn't any particular domain in which you can work, so feel free to add any entity you find useful (numbers, colors, addresses etc.)
+   * We suggest to use `en.js` as inspiration on deciding which entities you should support first.
+
